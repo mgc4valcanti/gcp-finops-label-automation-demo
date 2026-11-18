@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-finops-label-automation-demo"
+version = "0.1.0"
+description = "Event-driven FinOps label propagation for Compute Engine disks and snapshots."
+requires-python = ">=3.11"
+dependencies = [
+  "google-cloud-compute>=1.28,<2",
+  "functions-framework>=3.8,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".validation"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

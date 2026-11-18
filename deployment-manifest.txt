@@ -1,0 +1,10 @@
+main.py
+pyproject.toml
+requirements.txt
+src/finops_labels/__init__.py
+src/finops_labels/config.py
+src/finops_labels/event_parser.py
+src/finops_labels/gcp_client.py
+src/finops_labels/handler.py
+src/finops_labels/label_service.py
+src/finops_labels/structured_log.py

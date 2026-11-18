@@ -1,0 +1,13 @@
+{
+  "protoPayload": {
+    "serviceName": "compute.googleapis.com",
+    "methodName": "v1.compute.disks.insert",
+    "resourceName": "projects/demo-finops-project/zones/us-central1-a/disks/demo-disk",
+    "request": {
+      "sourceInstance": "projects/demo-finops-project/zones/us-central1-a/instances/demo-vm"
+    }
+  },
+  "operation": {
+    "first": true
+  }
+}

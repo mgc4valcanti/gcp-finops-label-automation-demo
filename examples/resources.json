@@ -1,0 +1,24 @@
+{
+  "instance": {
+    "name": "demo-vm",
+    "labels": {
+      "nome_servidor": "demo-vm",
+      "area_negocio": "area-demo",
+      "centro_custo": "cc-demo-001",
+      "equipe": "equipe-demo",
+      "goog-terraform-provisioned": "true"
+    }
+  },
+  "disk": {
+    "name": "demo-disk",
+    "labels": {
+      "backup": "daily-demo"
+    }
+  },
+  "snapshot": {
+    "name": "demo-snapshot",
+    "labels": {
+      "retention": "weekly-demo"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "protoPayload": {
+    "serviceName": "compute.googleapis.com",
+    "methodName": "v1.compute.instances.insert",
+    "resourceName": "projects/demo-finops-project/zones/us-central1-a/instances/demo-vm",
+    "request": {
+      "labels": {
+        "nome_servidor": "demo-vm",
+        "area_negocio": "area-demo",
+        "centro_custo": "cc-demo-001",
+        "equipe": "equipe-demo",
+        "goog-terraform-provisioned": "true"
+      }
+    }
+  },
+  "operation": {
+    "first": true
+  }
+}

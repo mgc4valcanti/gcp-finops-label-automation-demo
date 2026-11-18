@@ -1,0 +1,15 @@
+{
+  "protoPayload": {
+    "serviceName": "compute.googleapis.com",
+    "methodName": "v1.compute.snapshots.insert",
+    "resourceName": "projects/demo-finops-project/global/snapshots/demo-snapshot",
+    "request": {
+      "snapshot": {
+        "sourceDisk": "projects/demo-finops-project/zones/us-central1-a/disks/demo-disk"
+      }
+    }
+  },
+  "operation": {
+    "first": true
+  }
+}
