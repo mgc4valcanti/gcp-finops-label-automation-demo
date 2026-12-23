@@ -1,5 +1,6 @@
 import json
 import re
+from decimal import Decimal
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -42,6 +43,26 @@ def test_professional_indicators_are_confined_to_readme():
     ]
     values = set(re.findall(r"\b\d+(?:[.,]\d+)?(?=%|\s+pontos percentuais)", results))
     assert values, "Expected the retained indicators in the README results section"
+    english = readme.split("### FinOps initiative results", 1)[1].split("### The challenge", 1)[0]
+    english_values = set(re.findall(r"\b\d+(?:\.\d+)?(?=%|\s+percentage points)", english))
+    assert {value.replace(",", ".") for value in values} == english_values
+    for section, months, qualifier in (
+        (results, ("Outubro/2025", "Outubro/2026"), "custos l\u00edquidos"),
+        (english, ("October 2025", "October 2026"), "net costs"),
+    ):
+        assert all(month in section for month in months)
+        assert qualifier in section
+        rows = re.findall(r"\|[^\n]+\| ([\d.,]+)% \| \*\*([\d.,]+)%\*\* \|", section)
+        assert len(rows) == 2
+        attributed, unattributed = [
+            [Decimal(value.replace(",", ".")) for value in row] for row in rows
+        ]
+        assert all(a + u == 100 for a, u in zip(attributed, unattributed, strict=True))
+        delta = re.search(r"\+([\d.,]+) (?:pontos percentuais|percentage points)", section)
+        assert delta is not None
+        assert attributed[1] - attributed[0] == Decimal(delta[1].replace(",", "."))
+    # Rounded shares do not establish the precise relative reduction.
+    # Check language parity separately from calculations using displayed shares.
     alternatives = [re.escape(value.replace(",", ".")).replace(r"\.", "[.,]") for value in values]
     pattern = re.compile(r"\b(?:" + "|".join(alternatives) + r")\b")
     manifest = (ROOT / "release-manifest.txt").read_text(encoding="utf-8").splitlines()

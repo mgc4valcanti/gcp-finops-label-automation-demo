@@ -20,23 +20,23 @@ O objetivo é garantir que recursos associados a uma carga de trabalho mantenham
 
 ### Resultados da iniciativa FinOps
 
-A iniciativa completa de padronização e automação apresentou a seguinte evolução na identificação de custos por hostname:
+A iniciativa completa de padronização e automação apresentou a seguinte evolução entre outubro/2025 e outubro/2026. Os indicadores representam a participação dos custos líquidos atribuídos por hostname nos relatórios de faturamento, após as economias:
 
-| Indicador | Antes | Depois |
+| Indicador | Outubro/2025 | Outubro/2026 |
 |---|---:|---:|
-| Custos identificados por hostname | 56,9% | **97,1%** |
-| Custos sem identificação | 43,1% | **2,9%** |
+| Custos líquidos atribuídos por hostname | 56,89% | **97,25%** |
+| Custos líquidos sem hostname | 43,11% | **2,75%** |
 
 **Principais resultados:**
 
-- **+40,2 pontos percentuais** na cobertura de custos identificados por hostname.
-- **Aproximadamente 93% de redução relativa** na parcela de custos sem identificação.
+- **+40,36 pontos percentuais** na participação dos custos líquidos atribuídos por hostname.
+- **Redução relativa reportada de aproximadamente 93,61%** na parcela dos custos líquidos sem hostname.
 - Maior rastreabilidade dos custos associados a VMs, discos e snapshots.
 - Melhoria na consistência dos metadados utilizados em análises de Cost Allocation.
 
 Esses indicadores representam os resultados observados na iniciativa profissional completa, que incluiu a padronização de recursos existentes e a automação da propagação de labels.
 
-Os percentuais não representam economia financeira direta nem resultados obtidos pela execução deste código demonstrativo.
+Os percentuais medem atribuição dos custos líquidos após as economias, não a taxa de economia financeira nem a proporção de recursos identificados. Não são resultados obtidos pela execução deste código demonstrativo.
 
 ### O problema
 
@@ -220,14 +220,6 @@ O projeto utiliza nomes, identificadores e eventos fictícios, sem configuraçõ
 
 A execução em um ambiente Google Cloud exige avaliação adicional de IAM, monitoramento, tratamento de falhas e políticas de segurança.
 
-### Direitos e divulgação
-
-Os resultados reais foram mantidos neste README para revisão, por decisão do autor.
-Sua presença e a aprovação dos checks técnicos não comprovam autorização contratual
-para divulgação. A publicação da demonstração e dos indicadores depende de revisão
-dos direitos aplicáveis e aprovação explícita. Nenhuma licença de distribuição foi
-escolhida.
-
 ---
 
 <a id="english"></a>
@@ -244,23 +236,23 @@ Its goal is to maintain consistent financial metadata across related resources, 
 
 ### FinOps initiative results
 
-The complete standardization and automation initiative delivered the following improvement in hostname-based cost attribution:
+The complete standardization and automation initiative delivered the following improvement between October 2025 and October 2026. These indicators measure the share of net costs attributed by hostname in billing reports, after savings:
 
-| Metric | Before | After |
+| Metric | October 2025 | October 2026 |
 |---|---:|---:|
-| Costs attributed by hostname | 56.9% | **97.1%** |
-| Unattributed costs | 43.1% | **2.9%** |
+| Net costs attributed by hostname | 56.89% | **97.25%** |
+| Net costs without hostname | 43.11% | **2.75%** |
 
 **Key outcomes:**
 
-- **+40.2 percentage points** in hostname-based cost attribution coverage.
-- **Approximately 93% relative reduction** in unattributed costs.
+- **+40.36 percentage points** in the share of net costs attributed by hostname.
+- **Reported relative reduction of approximately 93.61%** in the share of net costs without hostname.
 - Improved cost traceability across VMs, persistent disks, and snapshots.
 - More consistent financial metadata for cost allocation analysis.
 
 These figures represent the complete professional initiative, including existing-resource standardization and automated label propagation.
 
-They do not represent direct financial savings or benchmark results produced by this demonstration.
+These percentages measure net cost attribution after savings, rather than the savings rate or the proportion of labeled resources. They are not benchmark results produced by this demonstration.
 
 ### The challenge
 
@@ -420,10 +412,3 @@ Independent events may arrive out of order, and shared or backup disks require e
 All resource names, identifiers, and events are fictional. The demonstration does not contain operational configurations from the original professional environment.
 
 Production deployment requires additional IAM, monitoring, failure-handling, and security review.
-
-### Rights and disclosure
-
-The author retained the real results in this README for review. Their presence and
-passing technical checks do not establish contractual authorization to disclose
-them. Publishing the demonstration and its indicators requires a review of the
-applicable rights and explicit approval. No distribution license has been selected.

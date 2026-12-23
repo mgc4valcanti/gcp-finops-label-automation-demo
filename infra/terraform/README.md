@@ -33,11 +33,10 @@ terraform validate
 ```
 
 These commands validate formatting and provider schemas; they do not create cloud
-resources. Provider download requires network access. Once providers are resolved,
-commit the generated `.terraform.lock.hcl` after review. No lock file is fabricated
-in an offline environment.
+resources. Provider download requires network access. Keep `.terraform.lock.hcl`
+versioned to preserve the selected provider versions and checksums.
 
-To prepare a later sandbox review, copy `terraform.tfvars.example` to a local ignored
+For a sandbox deployment, copy `terraform.tfvars.example` to a local ignored
 `.tfvars` file and replace the synthetic values. A plan requires credentials and is
 outside the local validation performed here. Use a protected remote state backend
 before an actual deployment; this example intentionally does not choose one.
@@ -71,14 +70,14 @@ grant token creation broadly; verify platform service-agent requirements and aud
 any extra grant in the sandbox. First deployment can also require service-agent
 provisioning to settle before IAM references resolve.
 
-## Packaging and deployment review
+## Packaging and deployment
 
 The ZIP reads the exact files in `deployment-manifest.txt`. No directory glob is used:
 a new Python file under `src/finops_labels/` is not implicitly included. The same
 manifest is used by `scripts/package_demo.py --source-only` for an offline ZIP check.
 Runtime dependencies are installed from the local package during a source build.
 
-Before any future plan or deployment, run these commands from the demonstration root:
+Before a plan or deployment, run these commands from the repository root:
 
 ```powershell
 python scripts/release_guard.py
@@ -86,15 +85,13 @@ python scripts/package_demo.py --source-only
 ```
 
 The guard checks extra files even when ignored by Git, rejects unsafe manifest paths
-and selected secret patterns, and never prints matched values. Review every ZIP member
-and the manifests themselves. Do not add files to a manifest merely to bypass a
-failed check. Generated directories are excluded from review archives, not certified
-as safe places for private data. Packaging checks do not upload the ZIP.
+and selected secret patterns, and never prints matched values. Check the manifests
+and ZIP contents when adding files. Generated directories are excluded from the
+archives, but are not secure storage for private data. Packaging does not upload the ZIP.
 
-For an authorized deployment, source would be uploaded to a bucket with public
-access prevention; images would go to a dedicated repository. No upload or apply
-has been performed for this demonstration. See [validation](../../docs/validation.md)
-for checks actually executed; HCL formatting does not imply provider-schema approval.
+The deployment configuration uploads source to a bucket with public access
+prevention and stores images in a dedicated repository. It has not been deployed
+to a live environment. See [validation](../../docs/validation.md) for executed checks.
 
 Before deployment, validate provider schemas, check a plan, verify SDK/runtime and
 build dependencies, and test all five event shapes in a sandbox. Confirm internal

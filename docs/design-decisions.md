@@ -64,8 +64,8 @@ Invocation retries do not guarantee ordering or exactly-once delivery.
 ## Release boundaries
 
 The deployment manifest lists each input file explicitly. It does not glob the
-package directory. The release guard checks reviewed files, extra local files and
+package directory. The release guard checks manifest inputs, extra local files and
 tracked generated files, and the ZIP helper writes only manifest members.
 Generated directories are excluded from release, not certified as safe storage.
-These controls reduce accidental inclusion; they are not legal clearance or a
-complete secret/DLP scanner. See [sanitization](sanitization.md).
+These controls reduce accidental inclusion. Pattern matching does not detect every
+secret or confidential value. See [packaging controls](sanitization.md).
